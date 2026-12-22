@@ -45,6 +45,16 @@ cargo tauri android build --apk    # release APK
 
 Set `ANDROID_HOME`, `NDK_HOME` and `JAVA_HOME` first. If Whisper fails to compile for Android, build once without it (`--no-default-features`) to confirm the rest works, then fix the NDK/CMake setup.
 
+## Let GitHub build the Android APK (no Android Studio needed)
+
+1. Put the project in a GitHub repo (the `.github/workflows/android.yml` file is what triggers the build).
+2. Open the repo's **Actions** tab, choose **Build Android APK**, click **Run workflow**. It also runs on every push.
+3. Wait 20-40 minutes the first time (later builds are faster). When it turns green, open the run and download **Sahtein-apk** at the bottom. Unzip it to get `Sahtein.apk`.
+4. Send the APK to your phone, tap it, and allow "install unknown apps" when asked.
+
+If the speech engine fails to compile for Android, the workflow automatically builds again without it and says so in the run summary.
+The APK is signed with a development key stored in `signing/`. That is fine for installing on your own phone and lets new versions update over old ones. Keep the repo private, and don't publish to the Play Store with this key.
+
 ## Build for iOS (needs a Mac with Xcode)
 
 ```

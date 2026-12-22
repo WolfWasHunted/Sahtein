@@ -1,0 +1,33 @@
+[package]
+name = "sahtein"
+version = "0.1.0"
+description = "Turn cooking videos into written recipes. Free, private, on-device."
+edition = "2021"
+
+[lib]
+name = "sahtein_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["whisper"]
+# On-device speech-to-text for videos that have no written recipe.
+# Build with `--no-default-features` to leave it out (smaller, faster to compile).
+whisper = ["sahtein-core/whisper"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-clipboard-manager = "2"
+sahtein-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+percent-encoding = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
